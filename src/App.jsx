@@ -45,8 +45,8 @@ function App() {
   const [texto, setTexto] = useState("");
 
   // submit state
-  const [excelData, setExcelData] = useState([{producto:"",preciobs: 0.0,dólar: 0.0}]);
-  const [excelmodData, setmodExcelData] = useState([{producto:"",preciobs: 0.0,dólar: 0.0}]);
+  const [excelData, setExcelData] = useState([{producto:"",preciobs: 0.0,dolar: 0.0}]);
+  const [excelmodData, setmodExcelData] = useState([{producto:"",preciobs: 0.0,dolar: 0.0}]);
 
 
 
@@ -121,7 +121,7 @@ function App() {
   }
 useEffect(() => {
     const resultado = excelData.filter(item => 
-      item.producto.toLowerCase().includes(texto.toLowerCase())
+      item?.producto?.toLowerCase().includes(texto.toLowerCase())
     );
     setmodExcelData(resultado);
   }, [texto, excelData]);
@@ -187,7 +187,7 @@ useEffect(() => {
                   <tr key={index}>
                     <td >{individualExcelData.producto}</td>
                     <td >{(parseFloat(individualExcelData.preciobs)).toFixed(2)}</td>
-                    <td >{(parseFloat(individualExcelData.dólar)).toFixed(2)}</td>
+                    <td >{(parseFloat(individualExcelData.dolar)).toFixed(2)}</td>
                     <td ><button type="submit" className="btn btn-success btn-md" onClick={() => suma(individualExcelData.producto,individualExcelData.preciobs)}>Sumar Item</button></td>
                   </tr>
                 ))
