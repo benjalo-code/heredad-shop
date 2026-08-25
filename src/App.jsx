@@ -9,6 +9,7 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import * as XLSX from 'xlsx';
 import './App.css'
+import { useEffect } from 'react';
 // import  {data_cero}  from './objeto.jsx';
 
 function CustomTabPanel(props) {
@@ -44,8 +45,10 @@ function App() {
   const [texto, setTexto] = useState("");
 
   // submit state
-  const [excelData, setExcelData] = useState(null);
-  const [excelmodData, setmodExcelData] = useState(null);
+  const [excelData, setExcelData] = useState([{producto:"",preciobs: 0.0,dólar: 0.0}]);
+  const [excelmodData, setmodExcelData] = useState([{producto:"",preciobs: 0.0,dólar: 0.0}]);
+
+
 
   // onchange event
   const handleFile=(e)=>{
@@ -87,22 +90,23 @@ function App() {
     marginLeft: "10px"
   };
 
-  const consolelog = (e)=>{
-    console.log(excelData)
-    // alert(texto)
+  // const consolelog = (e)=>{
+  //   console.log(excelData)
+  //   // alert(texto)
 
-    const resultado = excelData.filter(item => 
-      item.producto.toLowerCase().includes(texto.toLowerCase())
-    );
-    if (resultado.length === 0) { // Pare validar si incluye algo o no
-      alert("no hay resultados")
-      console.log(resultado)
-    } else {
-     setmodExcelData(resultado);
-    }
+  //   const resultado = excelData.filter(item => 
+  //     item.producto.toLowerCase().includes(texto.toLowerCase())
+  //   );
+  //   if (resultado.length === 0) { // Pare validar si incluye algo o no
+  //     alert("no hay resultados")
+  //     console.log(resultado)
+  //   } else {
+      
+  //    setmodExcelData(resultado);
+  //   }
 
   
-  }
+  // }
   const suma=(descripcion,monto)=>{
     console.log(descripcion,monto)
     // setFactura(prevFactura => [...prevFactura, {producto:descripcion,costo: (monto).toFixed(2)}])
@@ -115,7 +119,12 @@ function App() {
     // console.log(factura)
     // console.log(data_cero)
   }
-
+useEffect(() => {
+    const resultado = excelData.filter(item => 
+      item.producto.toLowerCase().includes(texto.toLowerCase())
+    );
+    setmodExcelData(resultado);
+  }, [texto, excelData]);
   return (
     <>
 
@@ -145,7 +154,7 @@ function App() {
         )}
       </form>
       <div className='buscador'>
-        <button style={button_style} className="btn btn-success btn-md" onClick={consolelog}>Buscar</button>
+        <button style={button_style} className="btn btn-success btn-md">Buscar</button>
         <input className="texto" type="text" id="buscador" placeholder="Buscar..." onChange={(e)=> {setTexto(e.target.value)}}></input>
       </div>
       
