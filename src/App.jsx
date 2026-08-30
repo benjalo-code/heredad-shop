@@ -34,7 +34,8 @@ function CustomTabPanel(props) {
 
 function App() {
   const [value, setValue] = useState(0.0);
-  const [factura, setFactura] = useState([{producto:"",costo: "0.0"}]);
+  const [id, seId] = useState(1)
+  const [factura, setFactura] = useState([{id: 1,producto:"",costo: "0.0"}]);
 
     const handleChange = (event, newValue) => {
         setValue(newValue);
@@ -109,15 +110,24 @@ function App() {
   // }
   const suma=(descripcion,monto)=>{
     console.log(descripcion,monto)
+    seId(id+1)
     // setFactura(prevFactura => [...prevFactura, {producto:descripcion,costo: (monto).toFixed(2)}])
-    setFactura(prevFactura => [...prevFactura, {producto:descripcion,costo: monto}])
+    setFactura(prevFactura => [...prevFactura, {id: id,producto:descripcion,costo: monto}])
     setCount(count+parseFloat(monto))
   }
   const limpieza =()=>{
     setCount(0.0)
-    setFactura([{producto:"",costo: "0.0"}]);
+    setFactura([{id: 1,producto:"",costo: "0.0"}]);
     // console.log(factura)
     // console.log(data_cero)
+  }
+  const eliminar = (codigo,monto) => {
+    const monto_nuevo = (parseFloat(count)).toFixed(2) - (parseFloat(monto)).toFixed(2)
+    console.log(monto,count)
+    setCount(monto_nuevo)
+    //setFactura([{producto:"",costo: "0.0"}]);
+    setFactura(factura.filter(item => item.id !== codigo));
+
   }
 useEffect(() => {
     const resultado = excelData.filter(item => 
@@ -224,6 +234,7 @@ useEffect(() => {
                   ))}
                 </tr> */}
                 <tr>
+                   {/* <th>ID</th> */}
                    <th>Producto</th>
                    <th>Costo Bs</th>
 
@@ -234,8 +245,10 @@ useEffect(() => {
                 {
                   factura.map((individualExcelData, index)=>(
                   <tr key={index}>
+                    {/* <td >{individualExcelData.id}</td> */}
                     <td >{individualExcelData.producto}</td>
                     <td >{(parseFloat(individualExcelData.costo)).toFixed(2)}</td>
+                    <td ><button type="submit" className="btn btn-danger btn-md" onClick={() => eliminar(individualExcelData.id,individualExcelData.costo)}>Eliminar</button></td>
                   </tr>
                 ))
                 }
